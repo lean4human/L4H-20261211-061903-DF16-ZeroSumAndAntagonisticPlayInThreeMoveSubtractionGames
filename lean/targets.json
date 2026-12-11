@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-061903-DF16-ZeroSumAndAntagonisticPlayInThreeMoveSubtractionGames",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $s_3,s_2,s_1$ be positive integers with $s_3<s_2<s_1$, and let $S=\\{s_3,s_2,s_1\\}$ be the subtraction set. Suppose that $s_2\\le 2s_3$ or $s_1\\ge s_2+s_3$. Is it true that for every nonnegative integer heap size $h$,\n$$\no_{\\mathrm{zs}}(h)=o^1_{\\mathrm{AvA}}(h)-o^2_{\\mathrm{AvA}}(h)?\n$$\nHere $o_{\\mathrm{zs}}(h)$ is the zero-sum scoring value. The terms $o^1_{\\mathrm{AvA}}(h)$ and $o^2_{\\mathrm{AvA}}(h)$ are the cumulative payoffs of the first and second players, respectively, when both use antagonistic tie-breaking. Their difference is taken in $\\mathbb{Z}$.",
+          "title": "Zero-sum scoring and antagonistic play in three-move subtraction games",
+          "value": "The conjecture asks whether either of two numerical conditions on the moves suffices for the zero-sum scoring value to agree at every heap size with the difference of antagonistic payoffs in a three-move subtraction game."
+        },
+        "zh": {
+          "statement": "设 $s_3,s_2,s_1$ 为正整数，满足 $s_3<s_2<s_1$，减法集为 $S=\\{s_3,s_2,s_1\\}$。假设 $s_2\\le 2s_3$ 或 $s_1\\ge s_2+s_3$。是否对每个非负整数堆大小 $h$ 都有\n$$\no_{\\mathrm{zs}}(h)=o^1_{\\mathrm{AvA}}(h)-o^2_{\\mathrm{AvA}}(h)?\n$$\n这里 $o_{\\mathrm{zs}}(h)$ 是零和计分值，$o^1_{\\mathrm{AvA}}(h)$ 和 $o^2_{\\mathrm{AvA}}(h)$ 分别是双方均采用对抗式平局裁决时先手与后手的累计收益。收益之差在 $\\mathbb{Z}$ 中计算。",
+          "title": "三动作减法游戏中的零和计分与对抗式自利玩法",
+          "value": "该猜想考察两个关于动作大小的条件是否各自足以保证全堆等式。在三动作减法游戏中，这个等式比较零和计分值与对抗式玩法的先手收益减去后手收益。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Anjali Bhagat",
+          "Tanmay Kulkarni",
+          "Urban Larsson",
+          "Divya Murali"
+        ],
+        "locator": "Conjecture Sixteen in Section Five on page twelve of the second version. See Definition Two on pages four and five for the antagonistic outcome and the opening of Section Five for the zero-sum recurrence.",
+        "path": "README.md",
+        "prior_credit": "Bhagat, Kulkarni, Larsson and Murali state the conjecture and define the antagonistic outcome. They credit Cohensius, Larsson, Meir and Wahlstedt for the zero-sum recurrence.",
+        "revision": "e872acbbcebdcb0a71ca6100610836df4cb12af4",
+        "sha256": "722fc57a7d9b36aab0a33ff87a456ae88a7c450dbcd294caf3aed509f78838af"
+      },
+      "state": "preparing",
+      "target_digest": "0bd1d5948858ea8b44877edf3d59ea5dcff56cfe59d0387773decc87154091b2"
+    }
+  }
 }
