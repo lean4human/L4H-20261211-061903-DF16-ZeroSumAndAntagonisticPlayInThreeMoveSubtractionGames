@@ -24,6 +24,30 @@
           "value": "该猜想考察两个关于动作大小的条件是否各自足以保证全堆等式。在三动作减法游戏中，这个等式比较零和计分值与对抗式玩法的先手收益减去后手收益。"
         }
       },
+      "review": {
+        "boundary_cases": "The recurrence includes zero and all heaps below the smallest move. Taking exactly the heap leaves the terminal continuation. A tie on both payoff coordinates allows either candidate with that same pair. All continuation and final lookups are within the table by its construction.",
+        "correspondence": {
+          "conclusion": "At each nonnegative heap size, the conjecture equates the zero-sum score with the integer difference obtained by subtracting the second player’s antagonistic cumulative payoff from the first player’s payoff.",
+          "correspondence": "The table proceeds from heap zero through the given heap. Each legal move reads a strictly earlier entry, then builds both candidate values in the new player order. The score maximum and the antagonistic payoff comparison are performed independently.",
+          "definitions": "Section One supplies the legal moves. Definition Two supplies the alternating payoff pair and both players’ antagonistic tie-breaking. The opening of Section Five supplies the zero-sum recurrence and its terminal value.",
+          "hypotheses": "The smallest move is positive and the moves are strictly increasing. The middle move is at most twice the least move, or the largest move is at least the sum of the two smaller ones. The disjunction is inclusive.",
+          "reviewer": "site-review-YR6ZX-oepR4YQuRdlQFzQN82TrDfo6V_IwFZNKQrQR8",
+          "scope": "The formalization covers the entire three-move conjecture as posed. Conjecture Fifteen concerns two moves, and Conjecture Four compares two conventions coordinate by coordinate. Figure Three illustrates instances of discrepancy in the wider three-move setting.",
+          "source_statement": "Conjecture Sixteen on page twelve of the second arXiv version is the original question. The preceding Conjecture Fifteen spells out the equality that defines the absence of a discrepancy between zero-sum scoring and antagonistic self-interest play."
+        },
+        "dependencies": "The standalone Lean target imports Mathlib and computes both recurrences locally. The mathematical source is the four authors’ conjecture and outcome definition, with the scoring recurrence credited to Cohensius, Larsson, Meir and Wahlstedt.",
+        "domains": "The steps are positive natural numbers, heaps include zero, and the two antagonistic payoffs are natural numbers. The zero-sum score and the comparison of the two payoff totals are signed integers.",
+        "evidence": {
+          "audit_sha256": "dd530895a13f2fe6ad2804939e8b649a1ffb3dffe8ec2b2527ed72027499350b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7d89860524f35ad3935c71d1bfe88650f5aa190907b80d6776c51aa7ce192273"
+        },
+        "nonvacuity": "Moves three, six and eight meet the first bound alone. Moves three, eight and eleven meet the second alone. Moves four, five and nine meet both bounds. Each of these triples permits nonterminal heaps.",
+        "preparer": "site-publication-e872acbbcebdcb0a71ca6100610836df4cb12af4",
+        "reviewer": "site-review-YR6ZX-oepR4YQuRdlQFzQN82TrDfo6V_IwFZNKQrQR8",
+        "source_sha256": "722fc57a7d9b36aab0a33ff87a456ae88a7c450dbcd294caf3aed509f78838af",
+        "target_digest": "0bd1d5948858ea8b44877edf3d59ea5dcff56cfe59d0387773decc87154091b2"
+      },
       "source": {
         "authors": [
           "Anjali Bhagat",
@@ -37,7 +61,7 @@
         "revision": "e872acbbcebdcb0a71ca6100610836df4cb12af4",
         "sha256": "722fc57a7d9b36aab0a33ff87a456ae88a7c450dbcd294caf3aed509f78838af"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0bd1d5948858ea8b44877edf3d59ea5dcff56cfe59d0387773decc87154091b2"
     }
   }
