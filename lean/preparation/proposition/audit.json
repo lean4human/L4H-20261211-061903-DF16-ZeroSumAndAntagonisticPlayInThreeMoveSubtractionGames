@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The positivity guard excludes zero, and strict order excludes triples with any repeated move.",
+      "clause": "ordered-positive-moves",
+      "conclusion": "Sorting the moves as in the paper gives exactly one ordered representation for each three-element subtraction set.",
+      "definitions": "Each natural number records how many tokens one legal subtraction can remove from the single heap.",
+      "dependencies": "Section One specifies positive subtraction sizes, and Section Five orders the three moves in Conjecture Sixteen.",
+      "hypotheses": "Strict positivity of the smallest move and the two strict inequalities imply three distinct positive moves.",
+      "nonvacuity": "The ordered positive triple with entries four, five and nine is admissible.",
+      "quantifiers": "The outer binders range over all triples of natural numbers written in increasing order.",
+      "scope_and_credit": "The three-move restriction and indexing are taken from Bhagat, Kulkarni, Larsson and Murali.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The heap quantifier includes zero and heaps smaller than the least move. Equality in either numerical bound is allowed.",
+      "clause": "disjunctive-hypothesis-and-all-heaps",
+      "conclusion": "Either numerical condition suffices for the conjectured equality at every heap for that triple.",
+      "definitions": "The second-smallest move is compared to twice the smallest, and the largest to the sum of the smaller two.",
+      "dependencies": "The bounds come from Conjecture Sixteen, and the all-heap interpretation follows the immediately preceding Conjecture Fifteen.",
+      "hypotheses": "The disjunction includes equality in either bound and admits triples satisfying both bounds.",
+      "nonvacuity": "The triples with entries three, six and eight and three, eight and eleven satisfy one condition each. Four, five and nine satisfies both.",
+      "quantifiers": "For each ordered positive triple satisfying the disjunction, the claim ranges over every natural heap size.",
+      "scope_and_credit": "The disjunctive sufficient condition is exactly the authors’ independent three-move conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and every smaller-than-minimum heap are terminal. A move equal to the heap is legal and goes to heap zero.",
+      "clause": "legal-moves-and-terminal-outcomes",
+      "conclusion": "The table gives zero as the integer score and a pair of zero natural payoffs when the heap is terminal.",
+      "definitions": "The filter keeps each positive permitted subtraction no larger than the current heap. An empty candidate list gives both terminal outcomes.",
+      "dependencies": "Section One supplies the alternating play and legality rule. Definition Two and the opening of Section Five supply the terminal conventions.",
+      "hypotheses": "Since the moves are positive, the absence of legal moves is equivalent to the heap being smaller than the least move.",
+      "nonvacuity": "With moves four, five and nine, heap three is terminal and heap four has one legal move.",
+      "quantifiers": "The same legal-move test is applied to each heap visited in the table for any fixed admissible move triple.",
+      "scope_and_credit": "The legality filter implements the original authors’ game setup, with the zero-sum terminal value from the cited score recurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The separate empty-list branch provides the terminal score. Index zero is present when a move exhausts the heap.",
+      "clause": "zero-sum-recurrence",
+      "conclusion": "The first candidate initializes the fold and each subsequent candidate contributes to its maximum integer score.",
+      "definitions": "The integer value for taking a move is the move size minus the continuation value viewed from the next mover.",
+      "dependencies": "Section Five credits the scoring recurrence to Reference Five. The legal-move context comes from Section One and Definition Two.",
+      "hypotheses": "Each positive legal subtraction produces a smaller natural heap that already has an entry in the table.",
+      "nonvacuity": "At heap five with moves four, five and nine, four and five both enter the score comparison.",
+      "quantifiers": "At each nonterminal heap the integer component takes a maximum over all legal subtractions from that heap.",
+      "scope_and_credit": "The integer component formalizes the scoring convention credited to Cohensius, Larsson, Meir and Wahlstedt.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Removing the whole heap leaves a pair of zero continuation payoffs. Only the current mover receives the removed tokens.",
+      "clause": "antagonistic-candidates",
+      "conclusion": "The constructed pair has the present mover’s total first and the present opponent’s total second.",
+      "definitions": "The next mover gets the continuation’s first payoff. The present mover gets the continuation’s second payoff plus the tokens just taken.",
+      "dependencies": "Definition Two switches the player roles and takes the dual convention. The convention with both players antagonistic is its own dual.",
+      "hypotheses": "A positive move bounded by the heap guarantees the smaller continuation index required by the table.",
+      "nonvacuity": "Heap four with moves four, five and nine has a candidate awarding four tokens to the mover and zero to the opponent.",
+      "quantifiers": "At every legal subtraction, the table reads the antagonistic continuation for the heap remaining after that move.",
+      "scope_and_credit": "The construction uses the specialization of the four authors’ outcome definition to two antagonistic players.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A unique candidate is taken directly. Two candidates tied on both coordinates yield the same pair regardless of which is retained.",
+      "clause": "antagonistic-optimization",
+      "conclusion": "The selected pair yields exactly the mover’s highest cumulative payoff and the least opponent payoff among those maximizers.",
+      "definitions": "The comparison maximizes the first coordinate. Among equal first coordinates it retains the smaller second coordinate.",
+      "dependencies": "Definition Two specifies the minimization for the antagonistic convention. Its footnote explains ties that leave both payoffs equal.",
+      "hypotheses": "The comparison of second coordinates is only used when both candidates give the mover the same cumulative payoff.",
+      "nonvacuity": "Any heap at least as large as the middle move offers multiple candidates for the first-coordinate comparison.",
+      "quantifiers": "The same comparison is applied recursively at every heap with a move, including after the players exchange roles.",
+      "scope_and_credit": "The decision rule is the deterministic antagonistic convention defined by Bhagat, Kulkarni, Larsson and Murali.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Terminal heaps compare integer zero to zero minus zero. Casting before subtraction preserves negative differences at nonterminal heaps.",
+      "clause": "signed-conclusion",
+      "conclusion": "The equality puts the zero-sum value on the left and the first payoff minus the second on the right, with both payoffs cast to integers.",
+      "definitions": "The first payoff belongs to the first player and the second payoff to the second player at the initial heap.",
+      "dependencies": "Conjecture Fifteen fixes the signed expression for zero discrepancy, and the next paragraph and Conjecture Sixteen extend the comparison to three moves.",
+      "hypotheses": "The final comparison inherits the ordered positive moves and the disjunctive numerical condition from the outer quantifiers.",
+      "nonvacuity": "The conjectured equality applies also at heaps with legal moves, such as heap five for moves four, five and nine.",
+      "quantifiers": "For every heap covered by the hypothesis, the proposition compares the score and both payoffs for that same initial heap.",
+      "scope_and_credit": "The equality represents the claim posed by the original four authors for three moves in Section Five.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7d89860524f35ad3935c71d1bfe88650f5aa190907b80d6776c51aa7ce192273",
+  "repository": "lean4human/L4H-20261211-061903-DF16-ZeroSumAndAntagonisticPlayInThreeMoveSubtractionGames",
+  "reviewer_operation": "site-review-YR6ZX-oepR4YQuRdlQFzQN82TrDfo6V_IwFZNKQrQR8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven anchors account for the ordered positive move triple, the inclusive disjunction and universal heap quantifier, the legal and terminal cases, the zero-sum recursion, the role reversal in the payoff candidates, antagonistic optimization at every heap and the signed equality. The original statement of Conjecture Sixteen in Section Five on page twelve uses the no-discrepancy comparison written explicitly in adjacent Conjecture Fifteen. The rules in Section One and Definition Two justify the local continuation and terminal cases. Because every legal move is positive and no larger than the current heap, the table already contains each required continuation. The table is filled through the initial heap, so its final entry is also present.",
+  "source_digest": "722fc57a7d9b36aab0a33ff87a456ae88a7c450dbcd294caf3aed509f78838af",
+  "target_id": "proposition"
+}

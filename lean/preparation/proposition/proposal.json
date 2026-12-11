@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $s_3,s_2,s_1$ be positive integers with $s_3<s_2<s_1$, and let $S=\\{s_3,s_2,s_1\\}$ be the subtraction set.",
+      "id": "ordered-positive-moves",
+      "lean_fragment": "∀ s₃ s₂ s₁ : ℕ,\n    0 < s₃ →\n    s₃ < s₂ →\n    s₂ < s₁ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose that $s_2\\le 2s_3$ or $s_1\\ge s_2+s_3$. Is it true that for every nonnegative integer heap size $h$,",
+      "id": "disjunctive-hypothesis-and-all-heaps",
+      "lean_fragment": "(s₂ ≤ 2 * s₃ ∨ s₁ ≥ s₂ + s₃) →\n    ∀ h : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two players alternate removing tokens from a single heap. At heap size $h$, the legal moves are $S(h)=\\{s\\in S\\mid s\\le h\\}$. When $S(h)=\\varnothing$, the zero-sum value is $0$ and the antagonistic payoff pair is $(0,0)$.",
+      "id": "legal-moves-and-terminal-outcomes",
+      "lean_fragment": "let terminal : ℤ × (ℕ × ℕ) := (0, (0, 0))\n      let table :=\n        (List.range (h + 1)).foldl\n          (fun (values : Array (ℤ × (ℕ × ℕ))) n =>\n            let legalMoves := [s₃, s₂, s₁].filter (fun s => decide (0 < s ∧ s ≤ n))\n            let candidates := legalMoves.map (fun s =>\n              let continuation := (values[n - s]?).getD terminal\n              ((s : ℤ) - continuation.1, (s + continuation.2.2, continuation.2.1)))\n            let outcome :=\n              match candidates with\n              | [] => terminal",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a nonterminal heap, the zero-sum value from the perspective of the player to move is\n$$\no_{\\mathrm{zs}}(h)=\\max_{s\\in S(h)}\\bigl(s-o_{\\mathrm{zs}}(h-s)\\bigr).\n$$",
+      "id": "zero-sum-recurrence",
+      "lean_fragment": "let candidates := legalMoves.map (fun s =>\n              let continuation := (values[n - s]?).getD terminal\n              ((s : ℤ) - continuation.1, (s + continuation.2.2, continuation.2.1)))\n            let outcome :=\n              match candidates with\n              | [] => terminal\n              | first :: rest =>\n                rest.foldl\n                  (fun best candidate =>\n                    (max best.1 candidate.1, preferAntagonistic best.2 candidate.2))\n                  first",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For antagonistic play, let $(a_s,b_s)$ be the continuation payoff pair at heap $h-s$, in the order of the next player to move and that player's opponent. Moving by $s$ gives the candidate pair $(s+b_s,a_s)$ in the current player and opponent order.",
+      "id": "antagonistic-candidates",
+      "lean_fragment": "let continuation := (values[n - s]?).getD terminal\n              ((s : ℤ) - continuation.1, (s + continuation.2.2, continuation.2.1)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The current player maximizes the first coordinate and, among moves attaining that maximum, minimizes the second coordinate. Both players use this rule at every heap. At the initial heap the coordinates are in first and second player order.",
+      "id": "antagonistic-optimization",
+      "lean_fragment": "let preferAntagonistic := fun (best candidate : ℕ × ℕ) =>\n        if best.1 < candidate.1 ∨ (best.1 = candidate.1 ∧ candidate.2 < best.2) then\n          candidate\n        else\n          best\n      let terminal : ℤ × (ℕ × ℕ) := (0, (0, 0))\n      let table :=\n        (List.range (h + 1)).foldl\n          (fun (values : Array (ℤ × (ℕ × ℕ))) n =>\n            let legalMoves := [s₃, s₂, s₁].filter (fun s => decide (0 < s ∧ s ≤ n))\n            let candidates := legalMoves.map (fun s =>\n              let continuation := (values[n - s]?).getD terminal\n              ((s : ℤ) - continuation.1, (s + continuation.2.2, continuation.2.1)))\n            let outcome :=\n              match candidates with\n              | [] => terminal\n              | first :: rest =>\n                rest.foldl\n                  (fun best candidate =>\n                    (max best.1 candidate.1, preferAntagonistic best.2 candidate.2))\n                  first",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\no_{\\mathrm{zs}}(h)=o^1_{\\mathrm{AvA}}(h)-o^2_{\\mathrm{AvA}}(h)?\n$$\nHere $o_{\\mathrm{zs}}(h)$ is the zero-sum scoring value. The terms $o^1_{\\mathrm{AvA}}(h)$ and $o^2_{\\mathrm{AvA}}(h)$ are the cumulative payoffs of the first and second players, respectively, when both use antagonistic tie-breaking. Their difference is taken in $\\mathbb{Z}$.",
+      "id": "signed-conclusion",
+      "lean_fragment": "let outcome := (table[h]?).getD terminal\n      outcome.1 = (outcome.2.1 : ℤ) - (outcome.2.2 : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e872acbbcebdcb0a71ca6100610836df4cb12af4",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement quantifies over every ordered triple of positive moves and every nonnegative heap size under the conjecture’s numerical conditions. It defines both outcomes by backward induction and compares their values with signed integer subtraction.",
+      "credit": "Anjali Bhagat, Tanmay Kulkarni, Urban Larsson and Divya Murali pose Conjecture Sixteen in Section Five of the second version of Tie-breaking in self interest cumulative subtraction games. They define the antagonistic outcome and credit Cohensius, Larsson, Meir and Wahlstedt for the zero-sum scoring recurrence.",
+      "motivation": "A player in a three-move subtraction game can prioritize their own cumulative payoff and minimize the other player’s payoff when tied. The conjecture asks whether either of two bounds on move sizes ensures that the resulting first-player payoff minus the second-player payoff equals the zero-sum score at every heap size.",
+      "statement": "Let $s_3,s_2,s_1$ be positive integers with $s_3<s_2<s_1$, and let $S=\\{s_3,s_2,s_1\\}$ be the subtraction set. Suppose that $s_2\\le 2s_3$ or $s_1\\ge s_2+s_3$. Is it true that for every nonnegative integer heap size $h$,\n$$\no_{\\mathrm{zs}}(h)=o^1_{\\mathrm{AvA}}(h)-o^2_{\\mathrm{AvA}}(h)?\n$$\nHere $o_{\\mathrm{zs}}(h)$ is the zero-sum scoring value. The terms $o^1_{\\mathrm{AvA}}(h)$ and $o^2_{\\mathrm{AvA}}(h)$ are the cumulative payoffs of the first and second players, respectively, when both use antagonistic tie-breaking. Their difference is taken in $\\mathbb{Z}$.",
+      "title": "Zero-sum scoring and antagonistic play in three-move subtraction games"
+    },
+    "zh": {
+      "contribution": "形式化陈述覆盖所有按从小到大排列的正整数动作三元组和所有非负整数堆大小。它按堆大小递推计算两种结果，并在整数中用先手收益减去后手收益。",
+      "credit": "Anjali Bhagat、Tanmay Kulkarni、Urban Larsson 和 Divya Murali 在《自利累积减法游戏中的平局裁决》第二版第五节提出猜想十六，并定义双方均采用对抗式裁决的收益。他们将零和计分递推归于 Cohensius、Larsson、Meir 和 Wahlstedt。",
+      "motivation": "在三动作减法游戏中，双方都先争取自己的最大累计收益，并在自身收益相同的走法中压低对手收益。猜想考察两个动作大小条件是否各自足以保证在每个堆大小上，先手收益减去后手收益都等于零和计分值。",
+      "statement": "设 $s_3,s_2,s_1$ 为正整数，满足 $s_3<s_2<s_1$，减法集为 $S=\\{s_3,s_2,s_1\\}$。假设 $s_2\\le 2s_3$ 或 $s_1\\ge s_2+s_3$。是否对每个非负整数堆大小 $h$ 都有\n$$\no_{\\mathrm{zs}}(h)=o^1_{\\mathrm{AvA}}(h)-o^2_{\\mathrm{AvA}}(h)?\n$$\n这里 $o_{\\mathrm{zs}}(h)$ 是零和计分值，$o^1_{\\mathrm{AvA}}(h)$ 和 $o^2_{\\mathrm{AvA}}(h)$ 分别是双方均采用对抗式平局裁决时先手与后手的累计收益。收益之差在 $\\mathbb{Z}$ 中计算。",
+      "title": "三动作减法游戏中的零和计分与对抗式自利玩法"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-061903-DF16-ZeroSumAndAntagonisticPlayInThreeMoveSubtractionGames",
+  "review_scope": {
+    "boundary_cases": "The recurrence includes zero and all heaps below the smallest move. Taking exactly the heap leaves the terminal continuation. A tie on both payoff coordinates allows either candidate with that same pair. All continuation and final lookups are within the table by its construction.",
+    "correspondence": {
+      "conclusion": "At each nonnegative heap size, the conjecture equates the zero-sum score with the integer difference obtained by subtracting the second player’s antagonistic cumulative payoff from the first player’s payoff.",
+      "correspondence": "The table proceeds from heap zero through the given heap. Each legal move reads a strictly earlier entry, then builds both candidate values in the new player order. The score maximum and the antagonistic payoff comparison are performed independently.",
+      "definitions": "Section One supplies the legal moves. Definition Two supplies the alternating payoff pair and both players’ antagonistic tie-breaking. The opening of Section Five supplies the zero-sum recurrence and its terminal value.",
+      "hypotheses": "The smallest move is positive and the moves are strictly increasing. The middle move is at most twice the least move, or the largest move is at least the sum of the two smaller ones. The disjunction is inclusive.",
+      "reviewer": "site-review-YR6ZX-oepR4YQuRdlQFzQN82TrDfo6V_IwFZNKQrQR8",
+      "scope": "The formalization covers the entire three-move conjecture as posed. Conjecture Fifteen concerns two moves, and Conjecture Four compares two conventions coordinate by coordinate. Figure Three illustrates instances of discrepancy in the wider three-move setting.",
+      "source_statement": "Conjecture Sixteen on page twelve of the second arXiv version is the original question. The preceding Conjecture Fifteen spells out the equality that defines the absence of a discrepancy between zero-sum scoring and antagonistic self-interest play."
+    },
+    "dependencies": "The standalone Lean target imports Mathlib and computes both recurrences locally. The mathematical source is the four authors’ conjecture and outcome definition, with the scoring recurrence credited to Cohensius, Larsson, Meir and Wahlstedt.",
+    "domains": "The steps are positive natural numbers, heaps include zero, and the two antagonistic payoffs are natural numbers. The zero-sum score and the comparison of the two payoff totals are signed integers.",
+    "nonvacuity": "Moves three, six and eight meet the first bound alone. Moves three, eight and eleven meet the second alone. Moves four, five and nine meet both bounds. Each of these triples permits nonterminal heaps.",
+    "preparer": "site-publication-e872acbbcebdcb0a71ca6100610836df4cb12af4",
+    "reviewer": "site-review-YR6ZX-oepR4YQuRdlQFzQN82TrDfo6V_IwFZNKQrQR8",
+    "source_sha256": "722fc57a7d9b36aab0a33ff87a456ae88a7c450dbcd294caf3aed509f78838af",
+    "target_digest": "0bd1d5948858ea8b44877edf3d59ea5dcff56cfe59d0387773decc87154091b2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anjali Bhagat",
+      "Tanmay Kulkarni",
+      "Urban Larsson",
+      "Divya Murali"
+    ],
+    "locator": "Conjecture Sixteen in Section Five on page twelve of the second version. See Definition Two on pages four and five for the antagonistic outcome and the opening of Section Five for the zero-sum recurrence.",
+    "path": "README.md",
+    "prior_credit": "Bhagat, Kulkarni, Larsson and Murali state the conjecture and define the antagonistic outcome. They credit Cohensius, Larsson, Meir and Wahlstedt for the zero-sum recurrence.",
+    "revision": "e872acbbcebdcb0a71ca6100610836df4cb12af4",
+    "sha256": "722fc57a7d9b36aab0a33ff87a456ae88a7c450dbcd294caf3aed509f78838af"
+  },
+  "source_digest": "722fc57a7d9b36aab0a33ff87a456ae88a7c450dbcd294caf3aed509f78838af",
+  "sources": {
+    "README.md": {
+      "sha256": "722fc57a7d9b36aab0a33ff87a456ae88a7c450dbcd294caf3aed509f78838af"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ s₃ s₂ s₁ : ℕ,\n    0 < s₃ →\n    s₃ < s₂ →\n    s₂ < s₁ →\n    (s₂ ≤ 2 * s₃ ∨ s₁ ≥ s₂ + s₃) →\n    ∀ h : ℕ,\n      let preferAntagonistic := fun (best candidate : ℕ × ℕ) =>\n        if best.1 < candidate.1 ∨ (best.1 = candidate.1 ∧ candidate.2 < best.2) then\n          candidate\n        else\n          best\n      let terminal : ℤ × (ℕ × ℕ) := (0, (0, 0))\n      let table :=\n        (List.range (h + 1)).foldl\n          (fun (values : Array (ℤ × (ℕ × ℕ))) n =>\n            let legalMoves := [s₃, s₂, s₁].filter (fun s => decide (0 < s ∧ s ≤ n))\n            let candidates := legalMoves.map (fun s =>\n              let continuation := (values[n - s]?).getD terminal\n              ((s : ℤ) - continuation.1, (s + continuation.2.2, continuation.2.1)))\n            let outcome :=\n              match candidates with\n              | [] => terminal\n              | first :: rest =>\n                rest.foldl\n                  (fun best candidate =>\n                    (max best.1 candidate.1, preferAntagonistic best.2 candidate.2))\n                  first\n            values.push outcome)\n          (List.toArray ([] : List (ℤ × (ℕ × ℕ))))\n      let outcome := (table[h]?).getD terminal\n      outcome.1 = (outcome.2.1 : ℤ) - (outcome.2.2 : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "0bd1d5948858ea8b44877edf3d59ea5dcff56cfe59d0387773decc87154091b2"
+  },
+  "target_id": "proposition"
+}
